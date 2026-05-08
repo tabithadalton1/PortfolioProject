@@ -1,0 +1,35 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container about-hero-grid">
+        <div>
+            <p class="eyebrow">About Me</p>
+            <h1>About Me!</h1>
+        </div>
+        <img class="about-headshot" src="{% static 'portfolio/images/headshot.jpg' %}" alt="Headshot of Tabitha Dalton">
+    </div>
+</section>
+
+<section class="section">
+    <div class="container content-panel">
+        <h2>Academic Background</h2>
+        <p>I am pursuing a Bachelor of Business Administration at Baylor University in Waco, Texas, with majors in Supply Chain Management and Management Information Systems. My academic work has helped me connect business strategy, operational execution, analytics, and technology implementation.</p>
+        <p>I have earned Dean's List recognition across multiple semesters while building technical skills in Excel, SQL, Python, data visualization, Django, and applied AI tools. This portfolio is organized to show not only what I built, but why it matters in a business context.</p>
+
+        <h2>Professional Experience</h2>
+        <p>As a Purchasing Analyst Intern with Time Manufacturing Company, I procured and managed more than 400 parts for vehicle-mounted aerial lifts in a high-demand manufacturing environment. That role gave me hands-on experience with ERP systems, supplier management, production planning, and the importance of aligning purchasing decisions with build schedules.</p>
+        <p>At Baylor, I also serve as an Undergraduate Academic Coach and Teaching Assistant for first-year business students. Through one-on-one coaching, lab facilitation, grading, and course logistics, I have strengthened my communication, mentoring, organization, and problem-solving skills.</p>
+
+        <h2>Leadership and Interests</h2>
+        <p>My leadership experience includes serving in multiple Zeta Tau Alpha roles, including House Manager, Assistant Treasurer, and Philanthropy Coordinator. These roles involved vendor coordination, financial tracking for a large membership base, event planning, and supporting a philanthropy event that raised more than $80,000 for breast cancer education and awareness.</p>
+        <p>I am also involved in Baylor Business in Europe study abroad, Gamma Chi recruitment coordination, Alpha Lambda Delta Honor Society, and the Association for Supply Chain Management. Outside of school and work, I enjoy running, travel, and following basketball and baseball.</p>
+
+        <h2>Professional Focus</h2>
+        <p>My goal is to present my AI and MIS coursework in a way that supports real-world interviews. The project pages emphasize business problem framing, tool selection, implementation choices, role ownership, and lessons learned so employers can quickly understand how I think and how I work.</p>
+    </div>
+</section>
+{% endblock %}

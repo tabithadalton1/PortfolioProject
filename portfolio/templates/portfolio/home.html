@@ -1,0 +1,58 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <img class="headshot-photo" src="{% static 'portfolio/images/headshot.jpg' %}" alt="Headshot of Tabitha Dalton">
+        <div class="hero-copy">
+            <p class="eyebrow">MIS 4V98 Portfolio</p>
+            <h1>Tabitha Dalton</h1>
+            <p class="hero-subtitle">Supply Chain Management and Management Information Systems major at Baylor University.</p>
+            <div class="hero-actions">
+                <a class="button button-light" href="{% url 'project_list' %}">Explore Projects</a>
+                <a class="button button-outline" href="{% url 'contact' %}">Contact Me</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-column">
+        <div>
+            <p class="eyebrow dark">Professional Profile</p>
+            <h2>Operations-minded, data-driven, and interview-ready.</h2>
+        </div>
+        <p class="lead">I bring together supply chain experience, MIS coursework, leadership, and applied AI projects to show how technology can improve planning, decision-making, and execution in real business settings.</p>
+    </div>
+</section>
+
+<section class="section section-muted">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow dark">Featured Work</p>
+            <h2>Course Project Highlights</h2>
+        </div>
+        <div class="card-grid">
+            {% for project in featured_projects %}
+                <article class="project-card">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% elif project.static_image_path %}
+                        <img src="{% static project.static_image_path %}" alt="{{ project.title }}">
+                    {% else %}
+                        <div class="project-image-placeholder">{{ project.title|slice:":2" }}</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.one_sentence_summary }}</p>
+                        <a href="{{ project.get_absolute_url }}">View Detail</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

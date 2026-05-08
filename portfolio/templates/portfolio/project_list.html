@@ -1,0 +1,39 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Projects | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Projects Gallery</p>
+        <h1>Projects</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card-grid">
+            {% for project in projects %}
+                <article class="project-card">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% elif project.static_image_path %}
+                        <img src="{% static project.static_image_path %}" alt="{{ project.title }}">
+                    {% else %}
+                        <div class="project-image-placeholder">{{ project.title|slice:":2" }}</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h2>{{ project.title }}</h2>
+                        <p>{{ project.one_sentence_summary }}</p>
+                        <p class="tools">{{ project.tools_used }}</p>
+                        <a href="{{ project.get_absolute_url }}">Read Case Study</a>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No projects have been added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

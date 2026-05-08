@@ -1,0 +1,27 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Skills | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Technical Skills</p>
+        <h1>Skills</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container card-grid">
+        {% for group in skill_groups %}
+            <article class="skill-card">
+                <h2>{{ group.title }}</h2>
+                <ul class="tag-list">
+                    {% for item in group.items %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container project-detail-hero">
+        <div>
+            <p class="eyebrow">Project Case Study</p>
+            <h1>{{ project.title }}</h1>
+            <p class="hero-subtitle">{{ project.one_sentence_summary }}</p>
+        </div>
+        {% if project.image %}
+            <img class="detail-image" src="{{ project.image.url }}" alt="{{ project.title }}">
+        {% elif project.static_image_path %}
+            <img class="detail-image" src="{% static project.static_image_path %}" alt="{{ project.title }}">
+        {% else %}
+            <div class="detail-image placeholder-large">{{ project.title|slice:":2" }}</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container detail-grid">
+        <article class="content-panel">
+            <h2>Business Problem</h2>
+            <p>{{ project.business_problem }}</p>
+
+            <h2>Key Features</h2>
+            <p>{{ project.key_features }}</p>
+
+            <h2>My Role</h2>
+            <p>{{ project.my_role }}</p>
+
+            <h2>Biggest Challenge</h2>
+            <p>{{ project.biggest_challenge }}</p>
+
+            <h2>What I Learned</h2>
+            <p>{{ project.what_i_learned }}</p>
+        </article>
+
+        <aside class="side-panel">
+            <h2>Project Details</h2>
+            <p class="label">Tools Used</p>
+            <p>{{ project.tools_used }}</p>
+            {% if project.github_link %}
+                <a class="button button-primary" href="{{ project.github_link }}" target="_blank" rel="noopener">
+                    {% if 'github.com' in project.github_link %}View GitHub{% else %}View Project{% endif %}
+                </a>
+            {% else %}
+                <p class="note">Project link placeholder ready.</p>
+            {% endif %}
+            <a class="back-link" href="{% url 'project_list' %}">Back to Projects</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}

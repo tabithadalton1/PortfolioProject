@@ -1,0 +1,38 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Contact | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Let us connect about supply chain, MIS, analytics, AI, or operations opportunities.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+        <form class="contact-form" method="post">
+            {% csrf_token %}
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+
+            <button class="button button-primary" type="submit">Send Message</button>
+        </form>
+
+        <aside class="side-panel">
+            <h2>Contact Information</h2>
+            <p><strong>Email:</strong> tabitha.e.dalton@gmail.com</p>
+            <p><strong>Phone:</strong> (281) 229-8500</p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/tabitha-dalton" target="_blank" rel="noopener">tabitha-dalton</a></p>
+            <p><strong>Focus Areas:</strong> Supply chain management, MIS, purchasing analytics, ERP, AI tools, and business process improvement.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

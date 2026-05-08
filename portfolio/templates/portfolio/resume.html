@@ -1,0 +1,64 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Resume | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Resume</p>
+        <h1>Resume & Experience</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container resume-layout">
+        <article class="content-panel">
+            <h2>Professional Summary</h2>
+            <p>Baylor University BBA student majoring in Supply Chain Management and Management Information Systems with a 3.90 cumulative GPA. I am interested in roles where operations, analytics, technology, and people-focused problem solving come together.</p>
+
+            <h2>Education</h2>
+            <p><strong>Baylor University</strong> - Waco, Texas<br>Bachelor of Business Administration, expected May 2026<br>Majors: Supply Chain Management and Management Information Systems<br>Cumulative GPA: 3.90</p>
+            <p><strong>Honors:</strong> Dean's List for Fall 2022, Spring 2023, Fall 2023, Spring 2024, Fall 2024, Spring 2025, and Fall 2025.</p>
+
+            <h2>Experience</h2>
+            <p><strong>Purchasing Analyst Intern, Time Manufacturing Company</strong><br>May 2025 - Present</p>
+            <p>Procure and manage 400+ parts for vehicle-mounted aerial lifts while collaborating with production control to align purchasing decisions with build schedules. This role has strengthened my ERP, supplier management, and production planning experience in a fast-paced manufacturing setting.</p>
+
+            <p><strong>Undergraduate Academic Coach, Baylor University</strong><br>January 2025 - Present</p>
+            <p>Mentor first-year business students through structured biweekly meetings, targeted academic coaching, written feedback, and progress support.</p>
+
+            <p><strong>Teaching Assistant, Baylor University</strong></p>
+            <p>Lead a lab section of 25 first-year business students, facilitate professional and academic discussions, conduct one-on-one meetings, and manage grading, attendance, and course logistics.</p>
+
+            <h2>Leadership</h2>
+            <p><strong>Zeta Tau Alpha</strong> - Various Leadership Roles</p>
+            <p>Served as House Manager, Assistant Treasurer, and Philanthropy Coordinator. Responsibilities included coordinating vendors, securing $40,000 in new furnishings, managing dues and billing for 300 members, and helping plan a major philanthropy event attended by 2,000+ people that raised over $80,000.</p>
+
+            <h2>Project Experience</h2>
+            <p>Completed applied AI and technology projects in chatbots, n8n automation, LangChain agents, Google AI Studio media workflows, and Django web development.</p>
+
+            <h2>Publication</h2>
+            <p><em>The Wall Street Journal Future View</em>, "What the Winter Olympics Really Stand For," February 2026.</p>
+        </article>
+
+        <aside class="side-panel">
+            <h2>Contact</h2>
+            <p><strong>Email:</strong> tabitha.e.dalton@gmail.com</p>
+            <p><strong>Phone:</strong> (281) 229-8500</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/tabitha-dalton</p>
+
+            <h2>Core Skills</h2>
+            <ul class="plain-list">
+                <li>Microsoft Excel certified</li>
+                <li>ERP and supplier management</li>
+                <li>Production planning</li>
+                <li>SQL, Python, and data visualization</li>
+                <li>Leadership, coaching, and communication</li>
+            </ul>
+
+            <a class="button button-primary" href="{% static 'portfolio/resume/tabitha-dalton-resume.pdf' %}" target="_blank" rel="noopener">View PDF Resume</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}
