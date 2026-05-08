@@ -36,8 +36,27 @@ class Project(models.Model):
             'chatbot-project': 'portfolio/images/chatbot.jpg',
             'google-ai-studio-media-project': 'portfolio/images/google-ai-studio.jpg',
             'campus-skillswap-django-project': 'portfolio/images/skillswap.jpg',
-            'langchain-agent-project': 'portfolio/images/langchain.jpg',
             'learning-log-django-project': 'portfolio/images/learning-log.jpg',
             'n8n-agent-workflow-project': 'portfolio/images/n8n.jpg',
         }
         return image_paths.get(self.slug, '')
+
+    @property
+    def gallery_images(self):
+        galleries = {
+            'n8n-agent-workflow-project': [
+                {'title': 'Comms Agent', 'path': 'portfolio/images/n8n-comms.jpg'},
+                {'title': 'Intake Agent', 'path': 'portfolio/images/n8n-intake.jpg'},
+                {'title': 'Orchestrator Agent', 'path': 'portfolio/images/n8n-orchestrator.jpg'},
+                {'title': 'Pricing Agent', 'path': 'portfolio/images/n8n-pricing.jpg'},
+                {'title': 'Scheduling Agent', 'path': 'portfolio/images/n8n-scheduling.jpg'},
+            ],
+        }
+        return galleries.get(self.slug, [])
+
+    @property
+    def static_video_path(self):
+        video_paths = {
+            'google-ai-studio-media-project': 'portfolio/videos/google-ai-studio-media-project.mp4',
+        }
+        return video_paths.get(self.slug, '')

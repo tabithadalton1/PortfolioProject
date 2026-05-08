@@ -27,7 +27,7 @@ def skills(request):
     skill_groups = [
         {
             'title': 'AI and Automation',
-            'items': ['Prompt engineering', 'Chatbot design', 'n8n workflows', 'LangChain agents', 'Google AI Studio'],
+            'items': ['Prompt engineering', 'Chatbot design', 'n8n workflows', 'Google AI Studio', 'AI workflow documentation'],
         },
         {
             'title': 'Data and Analytics',
